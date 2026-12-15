@@ -5,112 +5,128 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Newsletter Tools Compared: MailerLite vs Kit vs beehiiv</title>
 <meta name="description" content="Plain-language comparison of free plans and pricing for MailerLite, Kit and beehiiv, based on official pricing pages.">
-<meta name="theme-color" content="#07071a">
+<meta name="theme-color" content="#ffffff">
 <style>
-:root{--bg:#07071a;--ink:#eef0ff;--mut:#9aa0c8;--a:#7c5cff;--b:#22d3ee;--c:#ff5ca8;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1)}
+:root{--navy:#0a2540;--ink:#425466;--mut:#697386;--acc:#635bff;--acc2:#0073e6;--line:#e3e8ee;--soft:#f6f9fc;--r:14px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body{background:#fff;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1.4rem}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:99}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite}
-.b1{width:520px;height:520px;background:var(--a);top:-120px;left:-120px}
-.b2{width:460px;height:460px;background:var(--b);top:30%;right:-140px;animation-delay:-6s;opacity:.35}
-.b3{width:500px;height:500px;background:var(--c);bottom:-180px;left:25%;animation-delay:-12s;opacity:.3}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(70px,50px) scale(1.15)}66%{transform:translate(-50px,90px) scale(.9)}}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);opacity:.5}
-#spot{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(124,92,255,.22),transparent 65%);transform:translate(-50%,-50%);z-index:-1;left:50%;top:30%}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,7,26,.55);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
-.logo b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav .l{margin-left:1.4rem;text-decoration:none;color:var(--mut);font-size:.95rem;transition:color .2s}
-nav .l:hover{color:#fff}
-.hero{padding:7rem 0 4rem;text-align:center}
-.pill{display:inline-flex;gap:.55rem;align-items:center;padding:.4rem 1rem;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.85rem;color:var(--mut)}
-.pill i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
-h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;letter-spacing:-.035em;margin:1.4rem auto 1.2rem;max-width:900px;font-weight:800}
-.grad{background:linear-gradient(100deg,var(--a),var(--b),var(--c),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
-@keyframes shift{to{background-position:300% 0}}
-.caret{display:inline-block;width:3px;height:.9em;background:var(--b);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.sub{color:var(--mut);font-size:1.2rem;max-width:620px;margin:0 auto 2.2rem}
-.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:14px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,var(--a),#5b8cff);box-shadow:0 10px 40px -8px var(--a);transition:transform .2s,box-shadow .2s;margin:.3rem}
-.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 50px -8px var(--a)}
-.btn.g{background:var(--card);border:1px solid var(--line);box-shadow:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:3.5rem 0 1rem}
-.stat{padding:1.5rem;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:center}
-.stat strong{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--mut);font-size:.92rem}
-.marq{overflow:hidden;border-block:1px solid var(--line);margin:3rem 0;padding:1rem 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:3rem;width:max-content;animation:scroll 28s linear infinite;font-weight:700;font-size:1.3rem;color:var(--mut)}
-.track span::before{content:"✦";color:var(--a);margin-right:3rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
-section{padding:3.5rem 0}
-h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;margin-bottom:.6rem}
-.lead{color:var(--mut);margin-bottom:2rem;max-width:620px}
-.pick{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.6rem}
-.chip{cursor:pointer;padding:.7rem 1.2rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;transition:all .25s}
-.chip:hover{border-color:var(--a)}
-.chip.on{background:linear-gradient(135deg,var(--a),#5b8cff);border-color:transparent;box-shadow:0 8px 30px -8px var(--a)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
-.card{position:relative;display:block;padding:1.7rem;border-radius:22px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:transform .25s,border-color .3s,opacity .3s,box-shadow .3s;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(124,92,255,.25),transparent 60%);opacity:0;transition:opacity .3s}
-.card:hover::before{opacity:1}
-.card:hover{border-color:rgba(124,92,255,.6)}
-.card.dim{opacity:.35;transform:scale(.97)}
-.card.win{border-color:var(--b);box-shadow:0 0 0 1px var(--b),0 20px 60px -20px var(--b)}
-.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;padding:.25rem .7rem;border-radius:99px;background:rgba(34,211,238,.12);color:var(--b);margin-bottom:.9rem;position:relative}
-.card h3{font-size:1.4rem;margin-bottom:.4rem;position:relative}
-.card p{color:var(--mut);position:relative}
-.card .go{display:inline-block;margin-top:1rem;font-weight:700;color:#fff;position:relative;text-decoration:none}
-.card .go::after{content:" \2192";display:inline-block;transition:transform .2s}
-.card:hover .go::after{transform:translateX(6px)}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{color:var(--navy);letter-spacing:-.025em;line-height:1.1}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
+nav.s{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.3rem;color:var(--navy);text-decoration:none;letter-spacing:-.03em}
+.logo b{color:var(--acc)}
+.links a{margin-left:1.6rem;text-decoration:none;color:var(--navy);font-weight:500;font-size:.95rem;opacity:.85}
+.links a:hover{opacity:1;color:var(--acc)}
+.hero{position:relative;padding:9.5rem 0 7rem;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-10%;right:-10%;top:-40%;height:120%;z-index:-1;transform:skewY(-9deg);background:linear-gradient(115deg,#a960ee 0%,#ff6a88 25%,#ffb347 45%,#7fd8ff 70%,#635bff 100%);background-size:200% 200%;animation:flow 14s ease-in-out infinite;opacity:.9}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;background:linear-gradient(transparent,#fff)}
+@keyframes flow{50%{background-position:100% 100%}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:var(--navy);background:rgba(255,255,255,.75);border-radius:99px;padding:.3rem .9rem;margin-bottom:1.2rem}
+h1{font-size:clamp(2.4rem,5.6vw,4.2rem);font-weight:800}
+.sub{font-size:1.22rem;color:#1f3a5a;margin:1.4rem 0 2rem;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:99px;font-weight:600;text-decoration:none;background:var(--navy);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(10,37,64,.5)}
+.btn.w{background:#fff;color:var(--navy);margin-left:.6rem}
+.mock{background:#fff;border-radius:18px;box-shadow:0 50px 100px -20px rgba(50,50,93,.28),0 30px 60px -30px rgba(0,0,0,.3);overflow:hidden;transform:perspective(1400px) rotateY(-7deg) rotateX(3deg);transition:transform .6s}
+.mock:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.mbar{display:flex;gap:6px;padding:.8rem 1rem;background:var(--soft);border-bottom:1px solid var(--line)}
+.mbar i{width:10px;height:10px;border-radius:50%;background:#d5dbe3}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:.85rem .5rem;border:0;background:none;font:600 .92rem system-ui,sans-serif;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}
+.tab.on{color:var(--acc);border-color:var(--acc)}
+.pane{padding:1.5rem;min-height:250px}
+.pane small{color:var(--mut)}
+.big{font-size:3.2rem;font-weight:800;color:var(--navy);letter-spacing:-.04em;margin:.8rem 0 .3rem}
+.big span{font-size:1rem;font-weight:500;color:var(--mut);letter-spacing:0}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:.6rem 0 1.2rem}
+.meter b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--acc),#00d4ff);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between;padding:.55rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.row b{color:var(--navy)}
+.strip{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem 3rem;padding:2.5rem 0;color:#8898aa;font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+section{padding:5.5rem 0}
+section.alt{background:var(--soft)}
+.kick{color:var(--acc);font-weight:700;font-size:.9rem;margin-bottom:.8rem}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:800;max-width:640px}
+.lead{margin:1rem 0 2.6rem;max-width:560px;font-size:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid var(--line);padding-top:2.2rem;margin-top:3rem}
+.stats strong{display:block;font-size:2.8rem;font-weight:800;color:var(--navy);letter-spacing:-.04em}
+.stats span{font-size:.95rem}
+.pick{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.chip{cursor:pointer;font:600 .95rem system-ui,sans-serif;padding:.65rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);transition:all .2s}
+.chip:hover{border-color:var(--acc)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem}
+.card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;transition:transform .25s,box-shadow .25s,opacity .3s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -16px rgba(50,50,93,.2)}
+.card.win{border-color:var(--acc);box-shadow:0 0 0 3px rgba(99,91,255,.15)}
+.card.dim{opacity:.4}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:.8rem}
+.card h3{font-size:1.4rem;margin-bottom:.5rem}
+.card p{font-size:.98rem;margin-bottom:1.1rem}
+.go{font-weight:600;color:var(--acc);text-decoration:none}
+.go:after{content:" \2192";transition:margin .2s}
+.card:hover .go:after,.go:hover:after{margin-left:6px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto;box-shadow:0 12px 30px -18px rgba(50,50,93,.2)}
 table{border-collapse:collapse;width:100%;min-width:640px}
-th,td{padding:1rem 1.3rem;text-align:left;border-bottom:1px solid var(--line)}
-th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-tr:last-child td{border:0}
-tbody tr{transition:background .2s}
-tbody tr:hover{background:rgba(124,92,255,.08)}
-td:first-child{color:var(--mut)}
-.src{color:var(--mut);font-size:.85rem;margin-top:.8rem}
-.src a{color:var(--b)}
-.disc{border-left:4px solid var(--a);border-radius:12px;padding:1rem 1.3rem;background:rgba(124,92,255,.08);color:var(--mut)}
-footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--mut);text-align:center;margin-top:3rem;font-size:.9rem}
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+th,td{text-align:left;padding:1rem 1.2rem;border-bottom:1px solid var(--line);font-size:.97rem}
+th{color:var(--navy);background:var(--soft);font-weight:700}
+td:first-child{color:var(--navy);font-weight:600}
+tr:last-child td{border-bottom:0}
+.src{font-size:.85rem;color:var(--mut);margin-top:.9rem}
+.src a{color:var(--acc2)}
+.disc{max-width:720px;font-size:.98rem}
+footer{background:var(--navy);color:#adbdcc;padding:3rem 0;font-size:.92rem}
+footer .logo{color:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
-@keyframes rvshow{to{opacity:1;transform:none}}
-.rv{animation:rvshow .8s cubic-bezier(.2,.7,.2,1) 2.5s forwards}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.mock{transform:none}.stats{grid-template-columns:1fr}.links a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="bar"></div>
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div></div>
-<div id="spot"></div>
+<nav id="nav"><div class="wrap"><a class="logo" href="index.html">skunk<b>god</b></a><div class="links"><a href="#pick">Find yours</a><a href="#compare">Compare</a><a href="#guides">Guides</a><a href="#disclosure">Disclosure</a></div></div></nav>
 
-<nav><div class="wrap"><a class="logo" href="index.html">skunk<b>god</b></a><div><a class="l" href="#pick">Find yours</a><a class="l" href="#compare">Compare</a><a class="l" href="#guides">Guides</a><a class="l" href="#disclosure">Disclosure</a></div></div></nav>
-
-<main class="wrap">
-<header class="hero">
-<span class="pill"><i></i>Pricing checked 2026-12-10 &middot; independent comparisons</span>
-<h1>Pick the right <span class="grad" id="word">newsletter tool</span><span class="caret"></span><br>without the guesswork</h1>
+<header class="hero"><div class="wrap">
+<div>
+<span class="eyebrow">Pricing checked 2026-12-10 &middot; independent comparisons</span>
+<h1>Pick the right newsletter tool, without the guesswork.</h1>
 <p class="sub">Free plans, real prices and hidden fees, explained in plain language and based on official pricing pages.</p>
-<a class="btn" href="#pick">Find my tool in 10 seconds</a><a class="btn g" href="#compare">See the comparison</a>
-<div class="stats">
-<div class="stat rv"><strong data-n="10000" data-s="+">0</strong><span>free subscribers on the biggest free plan (Kit)</span></div>
-<div class="stat rv"><strong data-n="3">0</strong><span>tools compared side by side</span></div>
-<div class="stat rv"><strong data-n="0" data-p="$">$0</strong><span>cost to start with any of them</span></div>
+<a class="btn" href="#pick">Find my tool &rarr;</a><a class="btn w" href="#compare">See the comparison</a>
 </div>
-</header>
+<div class="mock" aria-label="Free plan explorer">
+<div class="mbar"><i></i><i></i><i></i></div>
+<div class="tabs"><button class="tab on" data-i="0">MailerLite</button><button class="tab" data-i="1">Kit</button><button class="tab" data-i="2">beehiiv</button></div>
+<div class="pane">
+<small>Free plan</small>
+<div class="big"><span id="mn">250</span> <span>subscribers</span></div>
+<div class="meter"><b id="mb"></b></div>
+<div class="row"><span>Free automations</span><b id="m1">3</b></div>
+<div class="row"><span>Landing pages</span><b id="m2">1</b></div>
+<div class="row"><span>Cheapest paid plan</span><b id="m3">$12/mo</b></div>
+</div>
+</div>
+</div></header>
 
-<div class="marq"><div class="track" id="track"><span>MailerLite</span><span>Kit</span><span>beehiiv</span><span>Substack</span><span>Make</span><span>Hostinger</span><span>Writesonic</span></div></div>
+<div class="wrap"><div class="strip"><span>MailerLite</span><span>Kit</span><span>beehiiv</span><span>Substack</span><span>Make</span><span>Hostinger</span><span>Writesonic</span></div></div>
 
-<section id="pick">
+<section><div class="wrap">
+<div class="kick rv">AT A GLANCE</div>
+<h2 class="rv">Every one of them is free to start.</h2>
+<p class="lead rv">The real difference is what the free plan lets you do before you pay.</p>
+<div class="stats rv">
+<div><strong>10,000</strong><span>free subscribers on the biggest free plan (Kit)</span></div>
+<div><strong>3</strong><span>tools compared side by side</span></div>
+<div><strong>$0</strong><span>cost to start with any of them</span></div>
+</div>
+</div></section>
+
+<section id="pick" class="alt"><div class="wrap">
+<div class="kick rv">FIND YOURS</div>
 <h2 class="rv">What do you need most?</h2>
 <p class="lead rv">Tap one. We highlight the best fit, based on each tool's current free plan.</p>
 <div class="pick rv">
@@ -123,9 +139,10 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--mut);text-a
 <div class="card rv" data-k="kit"><span class="tag">Bigger free list</span><h3>Kit</h3><p>Up to 10,000 free subscribers, simple sending, no automations.</p><a class="go" href="https://kit.com/" rel="nofollow">Try Kit</a></div>
 <div class="card rv" data-k="bh"><span class="tag">Publication</span><h3>beehiiv</h3><p>Up to 2,500 free subscribers; paid subscriptions need the Lite plan.</p><a class="go" href="https://www.beehiiv.com/?via=tautvydas-bugelevicius" rel="sponsored nofollow noopener">Try beehiiv</a></div>
 </div>
-</section>
+</div></section>
 
-<section id="compare">
+<section id="compare"><div class="wrap">
+<div class="kick rv">COMPARE</div>
 <h2 class="rv">Free plans at a glance</h2>
 <p class="lead rv">The numbers that actually decide it.</p>
 <div class="tbl rv"><table>
@@ -139,9 +156,10 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--mut);text-a
 </tbody></table></div>
 <p class="src">Sources: <a href="https://www.mailerlite.com/pricing">MailerLite</a>, <a href="https://kit.com/pricing">Kit</a>, <a href="https://www.beehiiv.com/pricing">beehiiv</a>.</p>
 <p class="src">Fees: Kit lists 3.5% + 30c on paid-subscription sales; beehiiv charges 0% on Lite, with Stripe fees (2.9% + $0.30) still applying. Prices can change at any time.</p>
-</section>
+</div></section>
 
-<section id="guides">
+<section id="guides" class="alt"><div class="wrap">
+<div class="kick rv">GUIDES</div>
 <h2 class="rv">Deep-dive guides</h2>
 <p class="lead rv">Pricing explained, no fluff.</p>
 <div class="cards">
@@ -151,35 +169,29 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--mut);text-a
 <a class="card rv" href="writesonic-pricing.html"><span class="tag">AI writing</span><h3>Writesonic pricing</h3><p>What each plan really includes.</p><span class="go">Read guide</span></a>
 <a class="card rv" href="surfer-seo-review.html"><span class="tag">SEO</span><h3>Surfer for SEO and AI search</h3><p>Who it suits and what to check first.</p><span class="go">Read guide</span></a>
 </div>
-</section>
+</div></section>
 
-<section id="disclosure">
+<section id="disclosure"><div class="wrap">
+<div class="kick rv">TRANSPARENCY</div>
 <h2 class="rv">Advertising disclosure</h2>
-<p class="disc rv">Some links on this site, for example in the Make, beehiiv and MailerLite links, are affiliate links: if you sign up through them I may earn a commission at no extra cost to you. Links on this page go to the official sites. Comparisons are based on the companies' public pricing pages, not on hands-on testing. Always verify on the official page.</p>
-</section>
-</main>
-<footer><div class="wrap">&copy; 2026 skunkgod.com &middot; Independent comparisons, not financial advice.</div></footer>
+<p class="disc rv" style="margin-top:1.2rem">Some links on this site, for example in the Make, beehiiv and MailerLite links, are affiliate links: if you sign up through them I may earn a commission at no extra cost to you. Links on this page go to the official sites. Comparisons are based on the companies' public pricing pages, not on hands-on testing. Always verify on the official page.</p>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="index.html">skunk<b>god</b></a><p style="margin-top:.6rem">&copy; 2026 skunkgod.com &middot; Independent comparisons, not financial advice.</p></div></footer>
 
 <script>
 (function(){
-var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var bar=$('#bar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-var spot=$('#spot');addEventListener('pointermove',function(e){spot.style.left=e.clientX+'px';spot.style.top=e.clientY+'px'},{passive:true});
-var t=$('#track');t.innerHTML+=t.innerHTML;
-var words=['newsletter tool','email platform','publishing home','growth engine'],wi=0,ci=words[0].length,del=true,el=$('#word');
-if(!reduce)(function tick(){if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length)del=true}
- el.textContent=words[wi].slice(0,Math.max(ci,0))||' ';
- setTimeout(tick,del?(ci>=words[wi].length-1?1800:35):75)})();
-function count(n){var to=+n.dataset.n,pre=n.dataset.p||'',suf=n.dataset.s||'',t0=performance.now();
- (function f(t){var p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);n.textContent=pre+Math.round(to*e).toLocaleString('en-US')+(p>=1?suf:'');if(p<1)requestAnimationFrame(f)})(t0)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var n=$('[data-n]',e.target);if(n){if(!reduce)count(n)}io.unobserve(e.target)}})},{threshold:.15});
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var nav=$('#nav');function sc(){nav.classList.toggle('s',scrollY>20)}addEventListener('scroll',sc,{passive:true});sc();
+var D=[{n:'250',p:2.5,a:'3',l:'1',c:'$12/mo'},{n:'10,000',p:100,a:'None',l:'Unlimited',c:'$33/mo'},{n:'2,500',p:25,a:'None',l:'1 custom page',c:'$49/mo'}];
+function show(i){var d=D[i];$('#mn').textContent=d.n;$('#m1').textContent=d.a;$('#m2').textContent=d.l;$('#m3').textContent=d.c;$('#mb').style.width=Math.max(d.p,4)+'%';
+ $$('.tab').forEach(function(t,k){t.classList.toggle('on',k===i)})}
+var cur=0,auto=setInterval(function(){cur=(cur+1)%3;show(cur)},3500);
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){clearInterval(auto);show(+t.dataset.i)})});
+setTimeout(function(){show(0)},300);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 $$('.rv').forEach(function(x){io.observe(x)});
-function reveal(){$$('.rv:not(.in)').forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight*1.1){x.classList.add('in');var n=$('[data-n]',x);if(n){if(!reduce)count(n)}io.unobserve(x)}})}
-addEventListener('scroll',reveal,{passive:true});addEventListener('resize',reveal);setInterval(reveal,600);setTimeout(function(){$$('.rv:not(.in)').forEach(function(x){x.classList.add('in');var n=$('[data-n]',x);if(n)n.textContent=(n.dataset.p||'')+(+n.dataset.n).toLocaleString('en-US')+(n.dataset.s||'')})},6000);
-$$('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
- if(!reduce)if(!c.classList.contains('dim'))if(c.classList.contains('in'))c.style.transform='perspective(800px) rotateX('+((y/r.height-.5)*-8)+'deg) rotateY('+((x/r.width-.5)*8)+'deg) translateY(-4px)'});
- c.addEventListener('pointerleave',function(){c.style.transform=''})});
+setTimeout(function(){$$('.rv:not(.in)').forEach(function(x){x.classList.add('in')})},2500);
 $$('.chip').forEach(function(ch){ch.addEventListener('click',function(){var w=ch.dataset.w,on=ch.classList.contains('on');
  $$('.chip').forEach(function(x){x.classList.remove('on')});
  $$('#cards .card').forEach(function(c){c.classList.remove('win','dim');if(!on)c.classList.add(c.dataset.k===w?'win':'dim')});
