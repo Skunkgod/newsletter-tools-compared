@@ -88,5 +88,6 @@ article p{margin:.9rem 0}article>p:nth-of-type(2){font-size:1.1rem;color:var(--i
 article table{display:table;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;min-width:0}
 article ul{padding-left:1.2rem}article li{margin:.55rem 0}article li strong,article p strong{color:var(--ink)}
 @media(max-width:700px){article table{display:block;overflow-x:auto}}
+.bento{text-align:left}.star{display:block;margin-bottom:.1rem}.num small{letter-spacing:0;font-size:1rem}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
