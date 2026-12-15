@@ -1,0 +1,18 @@
+# Newsletter Tools Compared (skunkgod.com)
+
+> Independent, source-based comparisons of email newsletter and automation tools: free plans, real prices and fees. Figures come from official pricing pages and are dated (last checked 2026-12-10). Some links are affiliate links (disclosed on every page). No hands-on testing is claimed.
+
+## Key facts (checked 2026-12-10)
+- Biggest free plan: Kit, up to 10,000 subscribers, no free automations.
+- Free automations: MailerLite includes 3 (250 free subscribers). beehiiv free plan up to 2,500 subscribers, no free automations.
+- Cheapest paid plans: MailerLite Comfort from $12/mo; Kit Creator $33/mo annual ($39 monthly); beehiiv Lite $49/mo annual ($59 monthly).
+
+## Guides
+- [Home and comparison](https://skunkgod.com/)
+- [MailerLite vs Kit](https://skunkgod.com/mailerlite-vs-kit/)
+- [MailerLite review](https://skunkgod.com/mailerlite-review/)
+- [beehiiv vs Substack](https://skunkgod.com/beehiiv-vs-substack/)
+- [Make pricing](https://skunkgod.com/make-automation/)
+- [Hostinger pricing](https://skunkgod.com/hostinger-hosting/)
+- [Writesonic pricing](https://skunkgod.com/writesonic-pricing/)
+- [Surfer for SEO and AI search](https://skunkgod.com/surfer-seo-review/)
