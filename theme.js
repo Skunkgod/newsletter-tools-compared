@@ -1,5 +1,5 @@
 (function(){var d=document.documentElement,s=localStorage.getItem('theme');
-if(!s)s=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.dataset.theme=s;
+if(!s)s='light';d.dataset.theme=s;
 addEventListener('DOMContentLoaded',function(){var b=document.getElementById('tg');
 if(!b){var w=document.querySelector('nav .wrap');if(w){b=document.createElement('button');b.id='tg';b.setAttribute('aria-label','Toggle theme');w.appendChild(b)}}
 if(b){var u=function(){b.textContent=d.dataset.theme==='dark'?'☀':'☾'};u();
