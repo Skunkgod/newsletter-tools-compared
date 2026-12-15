@@ -84,11 +84,38 @@ footer{background:var(--navy);color:#adbdcc;padding:3rem 0;font-size:.92rem}
 footer .logo{color:#fff}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
+.adbar{background:var(--navy);color:#cfd9e6;font-size:.82rem;text-align:center;padding:.5rem 1rem;position:fixed;top:0;left:0;right:0;z-index:60}
+.adbar a{color:#fff}
+nav{top:34px}
+.best{display:inline-block;background:#e8f7ee;color:#0a7a3b;font-weight:700;font-size:.8rem;border-radius:99px;padding:.2rem .7rem;margin-bottom:.9rem}
+.pc{list-style:none;padding:0;margin:0 0 1.1rem;font-size:.93rem}
+.pc li{padding-left:1.4rem;position:relative;margin:.25rem 0}
+.pc li:before{content:"+";position:absolute;left:0;color:#0a7a3b;font-weight:800}
+.pc li.n:before{content:"\2212";color:#c0392b}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:.7rem 1rem;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px var(--acc)}
+.cta:after{content:" \2192"}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:.8rem}
+.upd{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:#0a7a3b;background:#e8f7ee;border-radius:99px;padding:.25rem .8rem;margin-bottom:1rem}
+.upd:before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+td.w{background:#f1fbf5;color:#0a5c2e;font-weight:700}
+td.w:before{content:"\2713 ";color:#16a34a}
+th:first-child,td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+th:first-child{background:var(--soft)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.how div{border-top:3px solid var(--acc);padding-top:1rem}
+.how b{display:block;color:var(--navy);font-size:1.1rem;margin-bottom:.3rem}
+.how span{font-size:.95rem}
+.verdict{background:linear-gradient(135deg,#0a2540,#2b2f8f);color:#dbe4f0;border-radius:20px;padding:2.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem}
+.verdict h3{color:#fff;font-size:1.15rem;margin-bottom:.4rem}
+.verdict small{display:block;color:#9fb3ff;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;margin-bottom:.5rem}
+.verdict p{font-size:.95rem}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.mock{transform:none}.stats{grid-template-columns:1fr}.links a:not(:last-child){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="adbar">Advertising disclosure: some links are affiliate links and I may earn a commission at no extra cost to you. <a href="#disclosure">How it works</a></div>
 <nav id="nav"><div class="wrap"><a class="logo" href="index.html">skunk<b>god</b></a><div class="links"><a href="#pick">Find yours</a><a href="#compare">Compare</a><a href="#guides">Guides</a><a href="#disclosure">Disclosure</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -135,9 +162,9 @@ footer .logo{color:#fff}
 <button class="chip" data-w="bh">A publication that can grow</button>
 </div>
 <div class="cards" id="cards">
-<div class="card rv" data-k="ml"><span class="tag">Just starting</span><h3>MailerLite</h3><p>Small list and want automations: the free plan includes 3.</p><a class="go" href="https://www.mailerlite.com/?linkId=lp_170762&amp;sourceId=scunkgod&amp;tenantId=mailerlite" rel="sponsored nofollow noopener">Try MailerLite</a></div>
-<div class="card rv" data-k="kit"><span class="tag">Bigger free list</span><h3>Kit</h3><p>Up to 10,000 free subscribers, simple sending, no automations.</p><a class="go" href="https://kit.com/" rel="nofollow">Try Kit</a></div>
-<div class="card rv" data-k="bh"><span class="tag">Publication</span><h3>beehiiv</h3><p>Up to 2,500 free subscribers; paid subscriptions need the Lite plan.</p><a class="go" href="https://www.beehiiv.com/?via=tautvydas-bugelevicius" rel="sponsored nofollow noopener">Try beehiiv</a></div>
+<div class="card rv" data-k="ml"><span class="best">Best for: starting small with automations</span><h3>MailerLite</h3><p>Small list and want automations: the free plan includes 3.</p><ul class="pc"><li>3 free automations</li><li>Paid plans from $12/mo</li><li class="n">Only 250 free subscribers</li></ul><a class="cta" href="https://www.mailerlite.com/?linkId=lp_170762&amp;sourceId=scunkgod&amp;tenantId=mailerlite" rel="sponsored nofollow noopener">Try MailerLite (ad)</a></div>
+<div class="card rv" data-k="kit"><span class="best">Best for: the biggest free list</span><h3>Kit</h3><p>Up to 10,000 free subscribers, simple sending, no automations.</p><ul class="pc"><li>Up to 10,000 free subscribers</li><li>Unlimited landing pages</li><li class="n">No free automations</li></ul><a class="cta" href="https://kit.com/" rel="nofollow">Try Kit</a></div>
+<div class="card rv" data-k="bh"><span class="best">Best for: a growing publication</span><h3>beehiiv</h3><p>Up to 2,500 free subscribers; paid subscriptions need the Lite plan.</p><ul class="pc"><li>0% platform fee on Lite</li><li>Built for publications</li><li class="n">Lite starts at $49/mo (annual)</li></ul><a class="cta" href="https://www.beehiiv.com/?via=tautvydas-bugelevicius" rel="sponsored nofollow noopener">Try beehiiv (ad)</a></div>
 </div>
 </div></section>
 
@@ -145,17 +172,42 @@ footer .logo{color:#fff}
 <div class="kick rv">COMPARE</div>
 <h2 class="rv">Free plans at a glance</h2>
 <p class="lead rv">The numbers that actually decide it.</p>
+<span class="upd rv">Prices updated 2026-12-10</span>
 <div class="tbl rv"><table>
 <thead><tr><th></th><th>MailerLite</th><th>Kit</th><th>beehiiv</th></tr></thead>
 <tbody>
-<tr><td>Free subscribers</td><td>250</td><td>Up to 10,000</td><td>Up to 2,500</td></tr>
-<tr><td>Free automations</td><td>3</td><td>None</td><td>None</td></tr>
-<tr><td>Free landing pages</td><td>1</td><td>Unlimited</td><td>1 custom page</td></tr>
+<tr><td>Best for</td><td>Small lists + automations</td><td>Big free list</td><td>Growing publications</td></tr>
+<tr><td>Free subscribers</td><td>250</td><td class="w">Up to 10,000</td><td>Up to 2,500</td></tr>
+<tr><td>Free automations</td><td class="w">3</td><td>None</td><td>None</td></tr>
+<tr><td>Free landing pages</td><td>1</td><td class="w">Unlimited</td><td>1 custom page</td></tr>
 <tr><td>Paid newsletters</td><td>Comfort and Power plans only</td><td>All plans</td><td>Lite and above</td></tr>
 <tr><td>Cheapest paid plan</td><td>Comfort, from $12/mo</td><td>Creator, $33/mo annual ($39 monthly)</td><td>Lite, $49/mo annual ($59 monthly)</td></tr>
 </tbody></table></div>
 <p class="src">Sources: <a href="https://www.mailerlite.com/pricing">MailerLite</a>, <a href="https://kit.com/pricing">Kit</a>, <a href="https://www.beehiiv.com/pricing">beehiiv</a>.</p>
 <p class="src">Fees: Kit lists 3.5% + 30c on paid-subscription sales; beehiiv charges 0% on Lite, with Stripe fees (2.9% + $0.30) still applying. Prices can change at any time.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="kick rv">OUR PICKS</div>
+<h2 class="rv">The short verdict</h2>
+<p class="lead rv">If you only read one thing on this page, read this.</p>
+<div class="verdict rv">
+<div><small>1 &middot; Best overall to start</small><h3>Kit</h3><p>Largest free plan: 10,000 subscribers, nothing to pay until you grow.</p></div>
+<div><small>2 &middot; Best for automations</small><h3>MailerLite</h3><p>The only one here with free automations, and the cheapest paid plan.</p></div>
+<div><small>3 &middot; Best to grow a publication</small><h3>beehiiv</h3><p>0% platform fee on Lite, built around newsletters as a product.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="kick rv">HOW WE COMPARE</div>
+<h2 class="rv">Same rules for every tool</h2>
+<p class="lead rv">No hands-on testing claims: everything comes from the official pricing pages.</p>
+<div class="how rv">
+<div><b>1. Official sources</b><span>Every number is taken from the company's own pricing page, linked under the table.</span></div>
+<div><b>2. Same checklist</b><span>Subscribers, automations, landing pages, paid newsletters, cheapest paid plan, fees.</span></div>
+<div><b>3. Dated and rechecked</b><span>Each page shows when prices were last checked. Prices change, so verify before you buy.</span></div>
+<div><b>4. Money disclosed</b><span>Links marked (ad) are affiliate links. They never change the order of our picks.</span></div>
+</div>
 </div></section>
 
 <section id="guides" class="alt"><div class="wrap">
