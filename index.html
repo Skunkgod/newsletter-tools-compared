@@ -24,7 +24,7 @@
 <div class="lab">30-second picker</div>
 <h3>How big is your list?</h3>
 <div class="num"><span id="sn">250</span><small style="font-size:1rem;font-weight:500;color:var(--mut)"> subscribers</small></div>
-<input id="sr" type="range" min="0" max="12" value="1" aria-label="Subscribers">
+<input id="sr" type="range" min="0" max="12" value="2" aria-label="Subscribers">
 <label class="chk"><input id="au" type="checkbox"> I need automations</label>
 </div>
 <div class="res" id="res"></div>
@@ -104,8 +104,7 @@ function upd(){var n=S[+sr.value],a=au.checked;document.getElementById('sn').tex
 var ml=n<=250?{f:1,t:'Fits the free plan'+(a?' (3 automations)':'')}:{f:0,t:'Paid plan needed, from $12/mo'},
 kit=n>10000?{f:0,t:'Paid plan needed'}:a?{f:0,t:'Free list OK, automations need Creator ($33/mo)'}:{f:1,t:'Fits the free plan'},
 bh=n>2500?{f:0,t:'Paid plan needed (Lite, from $49/mo annual)'}:a?{f:0,t:'Free list OK, no free automations'}:{f:1,t:'Fits the free plan'};
-var best=a?(n<=250?'ml':'ml'):(n<=250?'ml':n<=10000?'kit':'ml');
-if(!a&&n>250&&n<=2500)best='kit';
+var best='ml';if(!a){if(n>250){if(n<=10000)best='kit'}}
 var rows=[['ml','MailerLite',ml],['kit','Kit',kit],['bh','beehiiv',bh]];
 document.getElementById('res').innerHTML=rows.map(function(r){return '<div class="r'+(r[0]===best?' best':'')+'"><div>'+(r[0]===best?'<span class="star">Our pick for you</span>':'')+'<b>'+r[1]+'</b><small>'+r[2].t+'</small></div><span class="pill '+(r[2].f?'f':'p')+'">'+(r[2].f?'Free':'Paid')+'</span></div>'}).join('')}
 sr.oninput=upd;au.onchange=upd;upd();
